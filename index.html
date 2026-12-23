@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Claude Wrapped: your year as a pixel city</title>
+<meta name="description" content="See your year with Claude as a pixel city. One building for every day you used it. Fan-made, and your stats stay in your browser.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/pixelify-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="start">
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<main>
+  <section id="start" class="start">
+    <div class="intro">
+      <h1>Your year with Claude, as a pixel city</h1>
+      <p>One building for every day you used it. The busier the day, the taller the building.</p>
+    </div>
+
+    <div class="panel">
+      <div class="switch" role="group" aria-label="Where do you use Claude?" id="source-switch">
+        <button type="button" data-source="code" aria-pressed="true">Claude Code</button>
+        <button type="button" data-source="chat" aria-pressed="false">claude.ai chats</button>
+      </div>
+
+      <div id="code-help">
+        <div class="switch small" role="group" aria-label="Your computer" id="system-switch"></div>
+        <p>Paste this into <span id="where"></span> and press Enter.</p>
+        <div class="command"><code id="command" tabindex="0"></code><button type="button" id="copy">Copy</button></div>
+        <p id="then"></p>
+        <button type="button" class="plain" id="paste">Paste my stats</button>
+      </div>
+
+      <div id="chat-help" hidden>
+        <ol>
+          <li>In <a href="https://claude.ai/settings" target="_blank" rel="noopener">claude.ai settings</a>, open Privacy and choose Export data.</li>
+          <li>Claude emails you a link. Download the zip within 24 hours.</li>
+          <li>Drop the zip here.</li>
+        </ol>
+      </div>
+
+      <label class="drop" id="drop"><input type="file" id="file" accept=".zip,.json" multiple><span id="drop-text"></span></label>
+      <p id="status" role="status"></p>
+      <div class="actions">
+        <button type="button" class="primary" id="go" hidden>Build my city</button>
+        <button type="button" class="plain" id="demo">Visit a demo city</button>
+      </div>
+    </div>
+    <p class="small-print">Your stats never leave your browser. Fan-made, not by Anthropic. <a href="https://github.com/itzalexzprime/claude-wrapped">See the code</a>. Country data: <a href="https://huggingface.co/datasets/Anthropic/EconomicIndex">Anthropic Economic Index</a>, CC-BY.</p>
+  </section>
+
+  <section id="quiz" class="quiz" hidden>
+    <div class="panel">
+      <p id="quiz-count"></p>
+      <h2 id="quiz-title" tabindex="-1"></h2>
+      <p id="quiz-hint"></p>
+      <div id="quiz-options" class="options"></div>
+      <div class="actions">
+        <button type="button" class="plain" id="quiz-back">Back</button>
+        <button type="button" class="primary" id="quiz-next">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="story" class="story" hidden>
+    <div id="progress" class="progress" aria-hidden="true"></div>
+    <div class="slide" aria-live="polite">
+      <h2 id="slide-title"></h2>
+      <p id="slide-text"></p>
+      <p id="slide-note" class="note"></p>
+    </div>
+    <div id="share" class="share" hidden>
+      <img id="card" alt="">
+      <div class="actions">
+        <a class="primary" id="download" download="claude-wrapped.png">Download picture</a>
+        <button type="button" class="plain" id="send" hidden>Share picture</button>
+        <button type="button" class="plain" id="restart">Start again</button>
+      </div>
+    </div>
+    <nav class="controls" aria-label="Story">
+      <button type="button" class="plain" id="back">Back</button>
+      <button type="button" class="primary" id="next">Next</button>
+    </nav>
+  </section>
+</main>
+<noscript>This page needs JavaScript to draw your city.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
